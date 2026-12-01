@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-namespace Emberfall.Input
+namespace Eradication.Input
 {
 
     [RequireComponent(typeof(RectTransform))]

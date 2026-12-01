@@ -1,10 +1,10 @@
 using UnityEngine;
-using Emberfall.Audio;
-using Emberfall.Data;
-using Emberfall.Input;
-using Emberfall.Visual;
+using Eradication.Audio;
+using Eradication.Data;
+using Eradication.Input;
+using Eradication.Visual;
 
-namespace Emberfall.Player
+namespace Eradication.Player
 {
     public enum PlayerState { Idle, Run, Jump, Fall, Hurt, Dead, LevelComplete }
 
@@ -68,10 +68,21 @@ namespace Emberfall.Player
         private void GroundCheck()
         {
             bool wasGrounded = IsGrounded;
+            float fallSpeedBeforeLanding = _rb.linearVelocity.y;
+
             IsGrounded = groundCheck != null &&
                          Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
 
-            if (IsGrounded) _coyoteTimer = stats.coyoteTime;
+            if (IsGrounded)
+            {
+                _coyoteTimer = stats.coyoteTime;
+
+                if (!wasGrounded && fallSpeedBeforeLanding < -3f)
+                {
+                    Vector3 dustPos = groundCheck != null ? groundCheck.position : transform.position;
+                    VFXManager.Instance?.PlayLand(dustPos);
+                }
+            }
             else if (wasGrounded) _coyoteTimer = stats.coyoteTime;
         }
 

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Emberfall.Visual
+namespace Eradication.Visual
 {
 
     [RequireComponent(typeof(SpriteRenderer))]

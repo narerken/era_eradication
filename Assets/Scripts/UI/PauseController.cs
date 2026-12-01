@@ -1,8 +1,8 @@
 using UnityEngine;
-using Emberfall.Audio;
-using Emberfall.Core;
+using Eradication.Audio;
+using Eradication.Core;
 
-namespace Emberfall.UI
+namespace Eradication.UI
 {
 
     public class PauseController : MonoBehaviour

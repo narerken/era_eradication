@@ -1,10 +1,11 @@
 using UnityEngine;
-using Emberfall.Audio;
-using Emberfall.Core;
-using Emberfall.Data;
-using Emberfall.Player;
+using Eradication.Audio;
+using Eradication.Core;
+using Eradication.Data;
+using Eradication.Player;
+using Eradication.Visual;
 
-namespace Emberfall.World
+namespace Eradication.World
 {
     public class Pickup : MonoBehaviour
     {
@@ -28,6 +29,7 @@ namespace Emberfall.World
                 health.Heal(item.healAmount);
 
             AudioManager.Instance?.PlayPickup();
+            VFXManager.Instance?.PlayPickup(transform.position);
             Destroy(gameObject);
         }
     }

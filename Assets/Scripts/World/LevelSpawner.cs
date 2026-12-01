@@ -1,9 +1,9 @@
 using UnityEngine;
-using Emberfall.Core;
-using Emberfall.Data;
-using Emberfall.Enemies;
+using Eradication.Core;
+using Eradication.Data;
+using Eradication.Enemies;
 
-namespace Emberfall.World
+namespace Eradication.World
 {
 
     public class LevelSpawner : MonoBehaviour

@@ -1,6 +1,6 @@
 using System;
 
-namespace Emberfall.Core
+namespace Eradication.Core
 {
 
     public static class GameEvents

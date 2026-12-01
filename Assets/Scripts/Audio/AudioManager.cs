@@ -2,10 +2,10 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.SceneManagement;
-using Emberfall.Core;
-using Emberfall.Save;
+using Eradication.Core;
+using Eradication.Save;
 
-namespace Emberfall.Audio
+namespace Eradication.Audio
 {
     public class AudioManager : MonoBehaviour
     {

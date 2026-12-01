@@ -55,6 +55,25 @@ and music are actually audible — Unity's default 2D camera prefab/template use
 include one, and the project would otherwise spam "There are no audio listeners in the scene"
 and play nothing.
 
+## Juice pass
+
+- **Particles** — `VFXManager` (`Assets/Scripts/Visual/`) pools 8 reusable `ParticleSystem`s and
+  reconfigures one per burst, same "build it at runtime, no imported assets" approach as
+  `ProceduralAudio`. Covers all 5 required events: hit, pickup, death, landing dust, win.
+- **Hit flash** — one Shader Graph shader (`Assets/Art/SpriteHitFlash.shadergraph` +
+  `Mat_SpriteHitFlash.mat`), driven per-instance by `HitFlash` through a
+  `MaterialPropertyBlock` (no per-object material instances). On the player and all three enemy
+  prefabs.
+- **Post-processing** — a URP Global `Volume` (Bloom, Color Adjustments, Vignette) tuned to sit
+  under the HUD and stay subtle enough that enemies, attacks, and on-screen controls stay
+  readable.
+- **Screen shake + hit-stop** — `CameraFollow2D.Shake()` (stronger on death than on a normal
+  hit) runs on `Time.unscaledDeltaTime` so it keeps animating through `HitStopManager`'s ~0.05s
+  freeze, which always restores `Time.timeScale` (including from `OnDestroy`, so a freeze can
+  never get stuck).
+- All of the above is also wired into `ProjectBuilder.cs`, so `Emberfall > Build Full Project`
+  reproduces it from scratch, not just the live-edited scene.
+
 ## Data & saves
 
 - `Assets/Data/*.asset` — stats assets + three `LevelData` assets. One `Game` scene and

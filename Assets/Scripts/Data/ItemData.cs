@@ -1,10 +1,10 @@
 using UnityEngine;
 
-namespace Emberfall.Data
+namespace Eradication.Data
 {
     public enum ItemKind { EmberShard, Heart }
 
-    [CreateAssetMenu(fileName = "ItemData", menuName = "Emberfall/Item Data")]
+    [CreateAssetMenu(fileName = "ItemData", menuName = "Eradication/Item Data")]
     public class ItemData : ScriptableObject
     {
         public ItemKind kind = ItemKind.EmberShard;

@@ -1,10 +1,10 @@
 using UnityEngine;
 
-namespace Emberfall.Data
+namespace Eradication.Data
 {
     public enum EnemyKind { Patroller, Shooter, Charger }
 
-    [CreateAssetMenu(fileName = "EnemyStats", menuName = "Emberfall/Enemy Stats")]
+    [CreateAssetMenu(fileName = "EnemyStats", menuName = "Eradication/Enemy Stats")]
     public class EnemyStats : ScriptableObject
     {
         public EnemyKind kind = EnemyKind.Patroller;

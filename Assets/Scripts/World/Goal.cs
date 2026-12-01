@@ -1,8 +1,8 @@
 using UnityEngine;
-using Emberfall.Core;
-using Emberfall.Player;
+using Eradication.Core;
+using Eradication.Player;
 
-namespace Emberfall.World
+namespace Eradication.World
 {
     public class Goal : MonoBehaviour
     {

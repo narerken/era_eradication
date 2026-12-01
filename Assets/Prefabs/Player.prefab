@@ -41,6 +41,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8027871010807718991}
   - component: {fileID: 334020697579242132}
+  - component: {fileID: 1139202183323306237}
   - component: {fileID: 2901990940148159481}
   - component: {fileID: 7578942673405050343}
   - component: {fileID: 6526359966992644223}
@@ -95,7 +96,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: 755323e58a180d9499988fd9f66d5bf3, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -129,6 +130,43 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &1139202183323306237
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5655099468048145936}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de28b57f4e065b44c9334d26f9a672ab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Eradication.Visual.HitFlash
+  flashDuration: 0.1
+  falloff:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!50 &2901990940148159481
 Rigidbody2D:
   serializedVersion: 5
@@ -204,7 +242,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 56f92b385b3337c469cd431eac7a33ac, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Emberfall.Player.PlayerController2D
+  m_EditorClassIdentifier: Assembly-CSharp::Eradication.Player.PlayerController2D
   stats: {fileID: 11400000, guid: b389bd96082ee3b40a9be857783ec0ce, type: 2}
   groundCheck: {fileID: 3127100523159181807}
   groundCheckRadius: 0.18
@@ -224,7 +262,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8e701c05b78698a44a994853585893a0, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Emberfall.Player.PlayerHealth
+  m_EditorClassIdentifier: Assembly-CSharp::Eradication.Player.PlayerHealth
   stats: {fileID: 11400000, guid: b389bd96082ee3b40a9be857783ec0ce, type: 2}
   sprite: {fileID: 334020697579242132}
 --- !u!114 &1994859281204787975
@@ -238,7 +276,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bb58cd759daca9144ab2348aab2b556d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Emberfall.Visual.SimpleSpriteAnimator
+  m_EditorClassIdentifier: Assembly-CSharp::Eradication.Visual.SimpleSpriteAnimator
   clips:
   - name: Idle
     frames:

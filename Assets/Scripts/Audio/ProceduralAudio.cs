@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Emberfall.Audio
+namespace Eradication.Audio
 {
     public static class ProceduralAudio
     {

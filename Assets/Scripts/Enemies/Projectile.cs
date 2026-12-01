@@ -1,7 +1,7 @@
 using UnityEngine;
-using Emberfall.Player;
+using Eradication.Player;
 
-namespace Emberfall.Enemies
+namespace Eradication.Enemies
 {
     [RequireComponent(typeof(Rigidbody2D))]
     public class Projectile : MonoBehaviour

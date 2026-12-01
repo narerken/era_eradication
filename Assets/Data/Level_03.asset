@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4ece86cb5737ad94ab593d563edf6233, type: 3}
   m_Name: Level_03
-  m_EditorClassIdentifier: Assembly-CSharp::Emberfall.Data.LevelData
+  m_EditorClassIdentifier: Assembly-CSharp::Eradication.Data.LevelData
   levelIndex: 3
   displayName: Last Ember
   timeLimitSeconds: 150

@@ -1,10 +1,10 @@
 using UnityEngine;
-using Emberfall.Audio;
-using Emberfall.Core;
-using Emberfall.Data;
-using Emberfall.Save;
+using Eradication.Audio;
+using Eradication.Core;
+using Eradication.Data;
+using Eradication.Save;
 
-namespace Emberfall.UI
+namespace Eradication.UI
 {
 
     public class MainMenuController : MonoBehaviour

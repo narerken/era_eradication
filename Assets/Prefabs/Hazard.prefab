@@ -60,7 +60,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -151,5 +151,5 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 117759309b293fd4c9a9804a1dab5f0c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Emberfall.World.Hazard
+  m_EditorClassIdentifier: Assembly-CSharp::Eradication.World.Hazard
   damage: 1

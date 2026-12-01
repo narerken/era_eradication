@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Emberfall.Data
+namespace Eradication.Data
 {
     [Serializable]
     public struct PlatformSpec
@@ -28,7 +28,7 @@ namespace Emberfall.Data
         public Vector2 size;
     }
 
-    [CreateAssetMenu(fileName = "LevelData", menuName = "Emberfall/Level Data")]
+    [CreateAssetMenu(fileName = "LevelData", menuName = "Eradication/Level Data")]
     public class LevelData : ScriptableObject
     {
         public int levelIndex = 1;

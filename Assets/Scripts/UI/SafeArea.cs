@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Emberfall.UI
+namespace Eradication.UI
 {
 
     [RequireComponent(typeof(RectTransform))]

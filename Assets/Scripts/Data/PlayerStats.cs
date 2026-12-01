@@ -1,9 +1,9 @@
 using UnityEngine;
 
-namespace Emberfall.Data
+namespace Eradication.Data
 {
 
-    [CreateAssetMenu(fileName = "PlayerStats", menuName = "Emberfall/Player Stats")]
+    [CreateAssetMenu(fileName = "PlayerStats", menuName = "Eradication/Player Stats")]
     public class PlayerStats : ScriptableObject
     {
         [Header("Movement")]

@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 #endif
 
-namespace Emberfall.Input
+namespace Eradication.Input
 {
 
     public static class MobileInput

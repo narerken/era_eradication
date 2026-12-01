@@ -1,9 +1,9 @@
 using UnityEngine;
 using UnityEngine.UI;
-using Emberfall.Audio;
-using Emberfall.Core;
+using Eradication.Audio;
+using Eradication.Core;
 
-namespace Emberfall.UI
+namespace Eradication.UI
 {
 
     public class HUDController : MonoBehaviour

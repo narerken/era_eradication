@@ -1,9 +1,9 @@
 using UnityEngine;
-using Emberfall.Data;
-using Emberfall.Player;
-using Emberfall.Visual;
+using Eradication.Data;
+using Eradication.Player;
+using Eradication.Visual;
 
-namespace Emberfall.Enemies
+namespace Eradication.Enemies
 {
 
     [RequireComponent(typeof(Rigidbody2D))]

@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7254499392234453717}
   - component: {fileID: 3354408219062528543}
+  - component: {fileID: 3164495522271730863}
   - component: {fileID: 3871317762990819278}
   - component: {fileID: 5726220795625839386}
   - component: {fileID: 8398397661451953989}
@@ -63,7 +64,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: 755323e58a180d9499988fd9f66d5bf3, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -97,6 +98,43 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &3164495522271730863
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9121539630772634533}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de28b57f4e065b44c9334d26f9a672ab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Eradication.Visual.HitFlash
+  flashDuration: 0.1
+  falloff:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!50 &3871317762990819278
 Rigidbody2D:
   serializedVersion: 5
@@ -181,7 +219,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 50024dbbea6ed964db9b2d8a658a22c0, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Emberfall.Enemies.EnemyHealth
+  m_EditorClassIdentifier: Assembly-CSharp::Eradication.Enemies.EnemyHealth
   stats: {fileID: 11400000, guid: 68aa3dfd9ce8f1d43b328c68b20f67c5, type: 2}
 --- !u!114 &6822805830570367557
 MonoBehaviour:
@@ -194,7 +232,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 18732734d56c1dd4fa47cb31c740035c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Emberfall.Enemies.PatrollerEnemy
+  m_EditorClassIdentifier: Assembly-CSharp::Eradication.Enemies.PatrollerEnemy
   stats: {fileID: 11400000, guid: 68aa3dfd9ce8f1d43b328c68b20f67c5, type: 2}
   sprite: {fileID: 3354408219062528543}
   patrolRadius: 2.2
@@ -210,7 +248,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bb58cd759daca9144ab2348aab2b556d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Emberfall.Visual.SimpleSpriteAnimator
+  m_EditorClassIdentifier: Assembly-CSharp::Eradication.Visual.SimpleSpriteAnimator
   clips:
   - name: Idle
     frames:

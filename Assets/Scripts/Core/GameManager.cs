@@ -1,9 +1,9 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using Emberfall.Data;
-using Emberfall.Save;
+using Eradication.Data;
+using Eradication.Save;
 
-namespace Emberfall.Core
+namespace Eradication.Core
 {
 
     public class GameManager : MonoBehaviour

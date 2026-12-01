@@ -1,8 +1,8 @@
 using UnityEngine;
-using Emberfall.Audio;
-using Emberfall.Save;
+using Eradication.Audio;
+using Eradication.Save;
 
-namespace Emberfall.UI
+namespace Eradication.UI
 {
 
     public class ResetProgressPanel : MonoBehaviour

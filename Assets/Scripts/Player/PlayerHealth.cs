@@ -1,10 +1,12 @@
 using System;
 using UnityEngine;
-using Emberfall.Audio;
-using Emberfall.Core;
-using Emberfall.Data;
+using Eradication.Audio;
+using Eradication.CameraCtrl;
+using Eradication.Core;
+using Eradication.Data;
+using Eradication.Visual;
 
-namespace Emberfall.Player
+namespace Eradication.Player
 {
     [RequireComponent(typeof(PlayerController2D))]
     public class PlayerHealth : MonoBehaviour
@@ -18,11 +20,13 @@ namespace Emberfall.Player
         public event Action<int, int> OnHeartsChanged;
 
         private PlayerController2D _controller;
+        private HitFlash _hitFlash;
         private float _invulnTimer;
 
         private void Awake()
         {
             _controller = GetComponent<PlayerController2D>();
+            _hitFlash = sprite != null ? sprite.GetComponent<HitFlash>() : GetComponentInChildren<HitFlash>();
             CurrentHearts = stats != null ? stats.maxHearts : 3;
         }
 
@@ -53,10 +57,17 @@ namespace Emberfall.Player
             if (away.sqrMagnitude < 0.01f) away = Vector2.up;
             _controller.EnterHurt(away + Vector2.up * 0.5f);
 
+            VFXManager.Instance?.PlayHit(transform.position);
+            _hitFlash?.Flash();
+            CameraFollow2D.Instance?.Shake(0.18f, 0.14f);
+            HitStopManager.Instance?.Trigger();
+
             if (CurrentHearts <= 0)
             {
                 _controller.EnterDead();
                 AudioManager.Instance?.PlayDeath();
+                VFXManager.Instance?.PlayDeath(transform.position);
+                CameraFollow2D.Instance?.Shake(0.3f, 0.22f);
 
                 Invoke(nameof(RaiseDeathEvent), 0.4f);
             }

@@ -1,7 +1,7 @@
 using UnityEngine;
-using Emberfall.Player;
+using Eradication.Player;
 
-namespace Emberfall.World
+namespace Eradication.World
 {
 
     public class Hazard : MonoBehaviour

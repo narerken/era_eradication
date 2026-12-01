@@ -2,7 +2,7 @@ using System;
 using System.IO;
 using UnityEngine;
 
-namespace Emberfall.Save
+namespace Eradication.Save
 {
 
     public class SaveManager : MonoBehaviour

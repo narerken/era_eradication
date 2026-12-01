@@ -1,7 +1,7 @@
 using UnityEngine;
-using Emberfall.Audio;
+using Eradication.Audio;
 
-namespace Emberfall.Enemies
+namespace Eradication.Enemies
 {
     public enum ChargerState { Patrol, WindUp, Charge, Cooldown }
 

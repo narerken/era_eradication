@@ -23,3 +23,7 @@ Dated log of what was checked, found broken, and fixed on this project.
 2026-11-20  SettingsPanel already had the dB-conversion and mixer wiring from an earlier pass but no AudioMixer asset existed yet. So we create it step by step.
 
 2026-11-20 Update README.md
+
+2026-11-29  Added VFXManager firing on hit, pickup, death, landing dust, and win , same call-site pattern AudioManager uses. Added HitStopManager and screen shake in CameraFollow2D (driven by Time.unscaledDeltaTime so it keeps animating through hit-stop). Built one Shader Graph (SpriteHitFlash) + HitFlash component (MaterialPropertyBlock, no per-instance material) and put it on the player and all three enemy types. Added a URP Global Volume (Bloom, Color Adjustments, Vignette) tuned to sit under the HUD and never wash out sprites or telegraphs.
+
+2026-11-30 Update README.md
