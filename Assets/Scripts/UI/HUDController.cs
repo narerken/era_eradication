@@ -2,6 +2,8 @@ using UnityEngine;
 using UnityEngine.UI;
 using Eradication.Audio;
 using Eradication.Core;
+using Eradication.Ads;
+using Eradication.Localization;
 
 namespace Eradication.UI
 {
@@ -20,6 +22,7 @@ namespace Eradication.UI
             GameEvents.ScoreChanged += OnScoreChanged;
             GameEvents.LevelCompleted += OnLevelCompleted;
             GameEvents.PlayerDied += OnPlayerDied;
+            LocalizationManager.LanguageChanged += OnLanguageChanged;
         }
 
         private void OnDisable()
@@ -28,6 +31,7 @@ namespace Eradication.UI
             GameEvents.ScoreChanged -= OnScoreChanged;
             GameEvents.LevelCompleted -= OnLevelCompleted;
             GameEvents.PlayerDied -= OnPlayerDied;
+            LocalizationManager.LanguageChanged -= OnLanguageChanged;
         }
 
         private void Start()
@@ -43,10 +47,18 @@ namespace Eradication.UI
                 heartsContainer.GetChild(i).gameObject.SetActive(i < current);
         }
 
+        private int _lastScore;
+
         private void OnScoreChanged(int score)
         {
-            if (scoreText != null) scoreText.text = "SCORE " + score;
+            _lastScore = score;
+            if (scoreText == null) return;
+            scoreText.text = LocalizationManager.Get("score_prefix") + score;
+            var font = LocalizationManager.FontForCurrentLanguage;
+            if (font != null) scoreText.font = font;
         }
+
+        private void OnLanguageChanged() => OnScoreChanged(_lastScore);
 
         private void OnLevelCompleted() => levelCompletePanel.SetActive(true);
         private void OnPlayerDied() => gameOverPanel.SetActive(true);
@@ -78,6 +90,17 @@ namespace Eradication.UI
             foreach (var lvl in gm.allLevels)
                 if (lvl.levelIndex == gm.CurrentLevel.levelIndex + 1) { gm.LoadLevel(lvl); return; }
             gm.ReturnToMenu();
+        }
+
+        private const int RewardedBonusScore = 50;
+
+        /// Wire this to a "Watch ad for bonus" button (e.g. on levelCompletePanel).
+        /// The score bonus is only added inside TryShowRewarded's onRewardEarned
+        /// callback, so it is only granted if the player actually earned the reward.
+        public void OnWatchAdForBonusPressed()
+        {
+            AudioManager.Instance?.PlayUIClick();
+            AdsManager.Instance?.TryShowRewarded(() => GameManager.Instance?.AddScore(RewardedBonusScore));
         }
     }
 }

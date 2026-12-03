@@ -12,6 +12,7 @@ namespace Eradication.Save
         public List<int> unlockedLevels = new List<int> { 1 };
         public float musicVolume = 0.8f;
         public float sfxVolume = 0.8f;
+        public string language = "en"; // "en" | "ru" | "kz" - see Eradication.Localization.LocalizationManager
 
         public static SaveData CreateDefault() => new SaveData();
     }

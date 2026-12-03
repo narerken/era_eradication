@@ -3,6 +3,7 @@ using UnityEngine.UI;
 using UnityEngine.Audio;
 using Eradication.Audio;
 using Eradication.Save;
+using Eradication.Localization;
 
 namespace Eradication.UI
 {
@@ -42,6 +43,21 @@ namespace Eradication.UI
         {
             AudioManager.Instance?.PlayUIClick();
             menu.ShowMenu();
+        }
+
+        /// Wire to 3 buttons (EN/RU/KZ) via the Inspector: index 0 = English,
+        /// 1 = Russian, 2 = Kazakh. Persists through SaveManager and immediately
+        /// refreshes every LocalizedText in the scene via LanguageChanged.
+        public void SetLanguage(int index)
+        {
+            AudioManager.Instance?.PlayUIClick();
+            var language = index switch
+            {
+                1 => Language.Ru,
+                2 => Language.Kz,
+                _ => Language.En,
+            };
+            LocalizationManager.SetLanguage(language);
         }
     }
 }

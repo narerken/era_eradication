@@ -1,4 +1,5 @@
 using UnityEngine;
+using Eradication.Core;
 using Eradication.Player;
 
 namespace Eradication.Enemies
@@ -8,12 +9,16 @@ namespace Eradication.Enemies
     {
         [SerializeField] private float lifetime = 4f;
         private int _damage;
+        private bool _returned;
 
         public void Launch(Vector2 direction, float speed, int damage)
         {
             _damage = damage;
+            _returned = false;
             GetComponent<Rigidbody2D>().linearVelocity = direction.normalized * speed;
-            Destroy(gameObject, lifetime);
+
+            if (PoolManager.Instance != null) PoolManager.Instance.Release(this, lifetime);
+            else Destroy(gameObject, lifetime); // fallback if no PoolManager exists in the scene
         }
 
         private void OnTriggerEnter2D(Collider2D other) => HandleHit(other);
@@ -21,15 +26,24 @@ namespace Eradication.Enemies
 
         private void HandleHit(Collider2D other)
         {
+            if (_returned) return;
+
             var playerHealth = other.GetComponent<PlayerHealth>();
             if (playerHealth != null)
             {
                 playerHealth.TakeDamage(_damage, transform.position);
-                Destroy(gameObject);
+                ReturnToPool();
                 return;
             }
             if (other.GetComponent<Projectile>() == null && !other.isTrigger)
-                Destroy(gameObject);
+                ReturnToPool();
+        }
+
+        private void ReturnToPool()
+        {
+            _returned = true;
+            if (PoolManager.Instance != null) PoolManager.Instance.Release(this);
+            else Destroy(gameObject);
         }
     }
 }

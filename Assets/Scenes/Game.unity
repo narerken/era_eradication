@@ -130,6 +130,7 @@ GameObject:
   - component: {fileID: 57373929}
   - component: {fileID: 57373931}
   - component: {fileID: 57373930}
+  - component: {fileID: 800001001}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -463,6 +464,7 @@ GameObject:
   - component: {fileID: 324965835}
   - component: {fileID: 324965837}
   - component: {fileID: 324965836}
+  - component: {fileID: 800001002}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -750,6 +752,7 @@ GameObject:
   - component: {fileID: 654353670}
   - component: {fileID: 654353672}
   - component: {fileID: 654353671}
+  - component: {fileID: 800001003}
   m_Layer: 0
   m_Name: Title
   m_TagString: Untagged
@@ -829,6 +832,7 @@ GameObject:
   - component: {fileID: 698951887}
   - component: {fileID: 698951889}
   - component: {fileID: 698951888}
+  - component: {fileID: 800001004}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -1041,6 +1045,7 @@ GameObject:
   - component: {fileID: 717211920}
   - component: {fileID: 717211922}
   - component: {fileID: 717211921}
+  - component: {fileID: 800001005}
   m_Layer: 0
   m_Name: Title
   m_TagString: Untagged
@@ -1344,6 +1349,7 @@ GameObject:
   - component: {fileID: 999986337}
   - component: {fileID: 999986339}
   - component: {fileID: 999986338}
+  - component: {fileID: 800001006}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -1551,6 +1557,7 @@ GameObject:
   - component: {fileID: 1112635364}
   - component: {fileID: 1112635363}
   - component: {fileID: 1112635362}
+  - component: {fileID: 1112635398}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -2020,6 +2027,7 @@ GameObject:
   - component: {fileID: 1327496221}
   - component: {fileID: 1327496223}
   - component: {fileID: 1327496222}
+  - component: {fileID: 800001007}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -2232,6 +2240,7 @@ GameObject:
   - component: {fileID: 1499940125}
   - component: {fileID: 1499940127}
   - component: {fileID: 1499940126}
+  - component: {fileID: 800001008}
   m_Layer: 0
   m_Name: Title
   m_TagString: Untagged
@@ -2833,6 +2842,7 @@ GameObject:
   - component: {fileID: 1721016675}
   - component: {fileID: 1721016677}
   - component: {fileID: 1721016676}
+  - component: {fileID: 800001009}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -3124,6 +3134,7 @@ GameObject:
   - component: {fileID: 1848086597}
   - component: {fileID: 1848086599}
   - component: {fileID: 1848086598}
+  - component: {fileID: 800001010}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -3341,6 +3352,7 @@ GameObject:
   - component: {fileID: 2001219070}
   - component: {fileID: 2001219072}
   - component: {fileID: 2001219071}
+  - component: {fileID: 800001011}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -3773,3 +3785,154 @@ SceneRoots:
   - {fileID: 1089324206}
   - {fileID: 2126152941}
   - {fileID: 210894188}
+--- !u!81 &1112635398
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1112635361}
+  m_Enabled: 1
+--- !u!114 &800001001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 57373928}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4c6d24ca75a4b99a0a7ace8eeacaff1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Eradication.Localization.LocalizedText
+  key: menu
+--- !u!114 &800001002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 324965834}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4c6d24ca75a4b99a0a7ace8eeacaff1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Eradication.Localization.LocalizedText
+  key: jump
+--- !u!114 &800001003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 654353669}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4c6d24ca75a4b99a0a7ace8eeacaff1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Eradication.Localization.LocalizedText
+  key: game_over_title
+--- !u!114 &800001004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 698951886}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4c6d24ca75a4b99a0a7ace8eeacaff1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Eradication.Localization.LocalizedText
+  key: next_level
+--- !u!114 &800001005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 717211919}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4c6d24ca75a4b99a0a7ace8eeacaff1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Eradication.Localization.LocalizedText
+  key: paused
+--- !u!114 &800001006
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 999986336}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4c6d24ca75a4b99a0a7ace8eeacaff1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Eradication.Localization.LocalizedText
+  key: restart
+--- !u!114 &800001007
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1327496220}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4c6d24ca75a4b99a0a7ace8eeacaff1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Eradication.Localization.LocalizedText
+  key: menu
+--- !u!114 &800001008
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1499940124}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4c6d24ca75a4b99a0a7ace8eeacaff1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Eradication.Localization.LocalizedText
+  key: level_complete
+--- !u!114 &800001009
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1721016674}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4c6d24ca75a4b99a0a7ace8eeacaff1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Eradication.Localization.LocalizedText
+  key: retry
+--- !u!114 &800001010
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1848086596}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4c6d24ca75a4b99a0a7ace8eeacaff1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Eradication.Localization.LocalizedText
+  key: resume
+--- !u!114 &800001011
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2001219069}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4c6d24ca75a4b99a0a7ace8eeacaff1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Eradication.Localization.LocalizedText
+  key: menu

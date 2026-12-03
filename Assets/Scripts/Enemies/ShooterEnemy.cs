@@ -1,5 +1,6 @@
 using UnityEngine;
 using Eradication.Audio;
+using Eradication.Core;
 
 namespace Eradication.Enemies
 {
@@ -69,7 +70,9 @@ namespace Eradication.Enemies
             {
                 Vector3 spawnPos = muzzle != null ? muzzle.position : transform.position;
                 Vector2 dir = ((Vector2)player.position - (Vector2)spawnPos).normalized;
-                var proj = Instantiate(projectilePrefab, spawnPos, Quaternion.identity);
+                var proj = PoolManager.Instance != null
+                    ? PoolManager.Instance.Get(projectilePrefab, spawnPos, Quaternion.identity)
+                    : Instantiate(projectilePrefab, spawnPos, Quaternion.identity);
                 proj.Launch(dir, stats.projectileSpeed, stats.contactDamage);
             }
             State = ShooterState.Cooldown;

@@ -27,3 +27,14 @@ Dated log of what was checked, found broken, and fixed on this project.
 2026-11-29  Added VFXManager firing on hit, pickup, death, landing dust, and win , same call-site pattern AudioManager uses. Added HitStopManager and screen shake in CameraFollow2D (driven by Time.unscaledDeltaTime so it keeps animating through hit-stop). Built one Shader Graph (SpriteHitFlash) + HitFlash component (MaterialPropertyBlock, no per-instance material) and put it on the player and all three enemy types. Added a URP Global Volume (Bloom, Color Adjustments, Vignette) tuned to sit under the HUD and never wash out sprites or telegraphs.
 
 2026-11-30 Update README.md
+
+2026-12-02  No AudioListener existed anywhere in MainMenu.unity or Game.unity (only the unused SampleScene.unity had one) - every AudioSource was silently playing into the void on every platform, with zero console errors. Added an AudioListener on Main Camera in both scenes.
+
+
+2026-12-02  Added AdsManager (Assets/Scripts/Ads) wrapping the Google Mobile Ads Unity plugin: banner shown only in menu scenes (hidden the instant Game.unity loads), interstitial self-wires to GameEvents.LevelCompleted with a hard 3-minute cooldown, rewarded exposes TryShowRewarded(onRewardEarned) so the caller can only grant a bonus from inside the real reward-earned callback - wired to a new HUDController.OnWatchAdForBonusPressed() (+50 score) ready for a button to be hooked up in the Inspector. Added the plugin itself via Packages/manifest.json
+
+
+2026-12-02 added localization infra (Eradication.Localization) - LocalizationManager (en/ru/kz string tables keyed to match the UI text that already exists in MainMenu.unity/Game.unity, persisted via SaveData.language), LocalizedText component, and LocalizationFontRegistry. The project's existing display font (LazyFoxPixelFont1) has basic Cyrillic but NOT the Kazakh-specific letters (checked with fontTools - confirmed missing), so kept it for EN/RU and added NotoSans-Regular.ttf (confirmed via fontTools to cover аәғқңөұүһі) used only when Kazakh is active, via LocalizedText swapping both text and font together. HUDController.OnScoreChanged follows the same pattern for the dynamic score string. 
+
+2026-12-02  Added *.keystore/*.jks/keystore.properties to .gitignore (only *.aab was covered before) ahead of Part B signing.
+

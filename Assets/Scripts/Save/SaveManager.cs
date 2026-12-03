@@ -91,6 +91,12 @@ namespace Eradication.Save
             Save();
         }
 
+        public void SetLanguage(string languageCode)
+        {
+            Data.language = languageCode;
+            Save();
+        }
+
         public void ResetProgress()
         {
             Data = SaveData.CreateDefault();
