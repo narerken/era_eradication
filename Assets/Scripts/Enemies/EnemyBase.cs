@@ -23,6 +23,8 @@ namespace Eradication.Enemies
         protected Vector2 patrolA, patrolB;
         protected Vector2 currentPatrolTarget;
 
+        private int _groundMask;
+
         protected virtual void Awake()
         {
             rb = GetComponent<Rigidbody2D>();
@@ -30,8 +32,20 @@ namespace Eradication.Enemies
             var p = GameObject.FindGameObjectWithTag("Player");
             if (p != null) player = p.transform;
 
+            _groundMask = LayerMask.GetMask("Ground");
+
             spawnPoint = transform.position;
             RecomputePatrolPoints();
+        }
+
+        // Fixes enemies (chasing or dashing toward the player) walking straight off a
+        // platform edge into the pit below. Looks for ground a short distance ahead,
+        // in the direction of travel, before allowing that movement.
+        protected bool HasGroundAhead(float dir, float aheadDistance = 0.55f, float checkDepth = 1.3f)
+        {
+            if (Mathf.Abs(dir) < 0.01f) return true;
+            Vector2 origin = (Vector2)transform.position + new Vector2(Mathf.Sign(dir) * aheadDistance, 0f);
+            return Physics2D.Raycast(origin, Vector2.down, checkDepth, _groundMask).collider != null;
         }
 
         private void RecomputePatrolPoints()
@@ -79,6 +93,14 @@ namespace Eradication.Enemies
         protected void MoveToward(Vector2 worldTarget, float speed)
         {
             float dir = Mathf.Sign(worldTarget.x - transform.position.x);
+
+            if (!HasGroundAhead(dir))
+            {
+                Stop();
+                if (Mathf.Abs(dir) > 0.01f) SetFacing(dir > 0f);
+                return;
+            }
+
             rb.linearVelocity = new Vector2(dir * speed, rb.linearVelocity.y);
             if (Mathf.Abs(dir) > 0.01f) SetFacing(dir > 0f);
         }

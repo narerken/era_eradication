@@ -19,16 +19,16 @@ MonoBehaviour:
   contactDamage: 1
   stompDamage: 999
   stompBounce: 9
-  visionRange: 8
+  visionRange: 9
   visionAngle: 70
   visionBlockers:
     serializedVersion: 2
     m_Bits: 256
-  windUpTime: 0.6
-  attackCooldown: 1.6
+  windUpTime: 1
+  attackCooldown: 5
   projectileSpeed: 7.5
-  attackRange: 7
+  attackRange: 2.5
   chargeSpeedMultiplier: 3.2
-  chargeDuration: 0.5
+  chargeDuration: 2.5
   patrolWaitAtPoint: 1
-  loseInterestTime: 2.5
+  loseInterestTime: 3.5

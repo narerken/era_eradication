@@ -237,6 +237,8 @@ MonoBehaviour:
   sprite: {fileID: 6166231181031919406}
   patrolRadius: 2.5
   anim: {fileID: 8349268364547526938}
+  projectilePrefab: {fileID: 169351316490624867, guid: 1deb9a2d5f5648099acdd94f61f1ce33, type: 3}
+  muzzle: {fileID: 0}
 --- !u!114 &8349268364547526938
 MonoBehaviour:
   m_ObjectHideFlags: 0

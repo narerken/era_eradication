@@ -13,22 +13,22 @@ MonoBehaviour:
   m_Name: SentinelStats
   m_EditorClassIdentifier: Assembly-CSharp::Eradication.Data.EnemyStats
   kind: 0
-  moveSpeed: 2.2
+  moveSpeed: 2.8
   chaseSpeedMultiplier: 1.6
   maxHP: 40
   contactDamage: 1
   stompDamage: 999
   stompBounce: 9
-  visionRange: 6
+  visionRange: 7
   visionAngle: 70
   visionBlockers:
     serializedVersion: 2
     m_Bits: 256
   windUpTime: 0.5
-  attackCooldown: 1.2
+  attackCooldown: 1
   projectileSpeed: 7
   attackRange: 5
   chargeSpeedMultiplier: 3.2
   chargeDuration: 0.5
   patrolWaitAtPoint: 1
-  loseInterestTime: 2.5
+  loseInterestTime: 3.5

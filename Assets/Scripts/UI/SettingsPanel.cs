@@ -59,5 +59,15 @@ namespace Eradication.UI
             };
             LocalizationManager.SetLanguage(language);
         }
+
+        /// Published, shareable Privacy Policy page - update this if the doc is ever
+        /// recreated at a new link. Wired to the Privacy Policy button in Settings.
+        private const string PrivacyPolicyUrl = "https://claude.ai/artifact/Hjtdabhghgosqn4fZDRjMh";
+
+        public void OnPrivacyPolicyPressed()
+        {
+            AudioManager.Instance?.PlayUIClick();
+            Application.OpenURL(PrivacyPolicyUrl);
+        }
     }
 }

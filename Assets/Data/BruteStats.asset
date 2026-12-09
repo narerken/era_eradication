@@ -13,22 +13,22 @@ MonoBehaviour:
   m_Name: BruteStats
   m_EditorClassIdentifier: Assembly-CSharp::Eradication.Data.EnemyStats
   kind: 2
-  moveSpeed: 1.6
+  moveSpeed: 2.2
   chaseSpeedMultiplier: 1.6
   maxHP: 60
   contactDamage: 2
   stompDamage: 999
   stompBounce: 9
-  visionRange: 5.5
-  visionAngle: 55
+  visionRange: 10
+  visionAngle: 170
   visionBlockers:
     serializedVersion: 2
     m_Bits: 256
   windUpTime: 0.7
-  attackCooldown: 1.8
+  attackCooldown: 2.4
   projectileSpeed: 7
-  attackRange: 5
+  attackRange: 9
   chargeSpeedMultiplier: 3.2
-  chargeDuration: 0.55
+  chargeDuration: 1.3
   patrolWaitAtPoint: 1
-  loseInterestTime: 2.5
+  loseInterestTime: 3.5

@@ -20,6 +20,7 @@ namespace Eradication.World
         [SerializeField] private GameObject pickupPrefab;
         [SerializeField] private GameObject goalPrefab;
         [SerializeField] private GameObject hazardPrefab;
+        [SerializeField] private GameObject movingPlatformPrefab;
 
         private float _elapsed;
         public float Elapsed => _elapsed;
@@ -68,12 +69,23 @@ namespace Eradication.World
                 enemy.GetComponent<EnemyBase>()?.Configure(spawn.patrolRadius);
             }
 
-            foreach (var pos in data.pickups)
+            // Each pickup gets a stable synthetic id ("{levelIndex}_{index}") based on its
+            // original position in data.pickups (not the post-filter index), so ids stay
+            // consistent even if a future pickup ends up skipped by IsNearStationaryEnemy.
+            // NOTE: a skipped pickup would still count toward GameManager.TotalCoinsInGame
+            // (which sums data.pickups.Count) but could never actually be collected - so
+            // placing a pickup within StationaryEnemyClearance of a Shooter would make full
+            // completion unreachable. None of the current levels do this (verified), but
+            // keep new pickup placements clear of stationary Shooters.
+            for (int i = 0; i < data.pickups.Count; i++)
             {
                 if (pickupPrefab == null) continue;
 
+                var pos = data.pickups[i];
                 if (IsNearStationaryEnemy(pos, data)) continue;
-                Instantiate(pickupPrefab, pos, Quaternion.identity, transform);
+
+                var pickupGo = Instantiate(pickupPrefab, pos, Quaternion.identity, transform);
+                pickupGo.GetComponent<Pickup>()?.Configure($"{data.levelIndex}_{i}");
             }
 
             foreach (var h in data.hazards)
@@ -81,6 +93,14 @@ namespace Eradication.World
                 if (hazardPrefab == null) continue;
                 var go = Instantiate(hazardPrefab, h.center, Quaternion.identity, transform);
                 go.transform.localScale = new Vector3(h.size.x, h.size.y, 1f);
+            }
+
+            foreach (var mp in data.movingPlatforms)
+            {
+                if (movingPlatformPrefab == null) continue;
+                var go = Instantiate(movingPlatformPrefab, mp.center, Quaternion.identity, transform);
+                go.transform.localScale = new Vector3(mp.size.x, mp.size.y, 1f);
+                go.GetComponent<MovingPlatform>()?.Configure(mp.travel, mp.speed);
             }
 
             if (goalPrefab != null) Instantiate(goalPrefab, data.goalPosition, Quaternion.identity, transform);

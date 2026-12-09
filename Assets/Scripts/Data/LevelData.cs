@@ -28,6 +28,16 @@ namespace Eradication.Data
         public Vector2 size;
     }
 
+    [Serializable]
+    public struct MovingPlatformSpec
+    {
+        public Vector2 center;
+        public Vector2 size;
+        [Tooltip("Offset from 'center' to the far end of its patrol; it ping-pongs between the two.")]
+        public Vector2 travel;
+        public float speed;
+    }
+
     [CreateAssetMenu(fileName = "LevelData", menuName = "Eradication/Level Data")]
     public class LevelData : ScriptableObject
     {
@@ -43,6 +53,7 @@ namespace Eradication.Data
         public List<EnemySpawnSpec> enemies = new List<EnemySpawnSpec>();
         public List<Vector2> pickups = new List<Vector2>();
         public List<HazardSpec> hazards = new List<HazardSpec>();
+        public List<MovingPlatformSpec> movingPlatforms = new List<MovingPlatformSpec>();
 
         [TextArea] public string designNotes;
     }

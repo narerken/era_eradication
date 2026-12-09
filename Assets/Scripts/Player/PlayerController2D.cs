@@ -20,6 +20,7 @@ namespace Eradication.Player
 
         public PlayerState State { get; private set; } = PlayerState.Idle;
         public bool IsGrounded { get; private set; }
+        public bool FacingRight => _facingRight;
 
         private Rigidbody2D _rb;
         private float _coyoteTimer;
@@ -132,11 +133,6 @@ namespace Eradication.Player
 
         private void UpdateState()
         {
-            if (_health != null && _health.IsInvulnerable && State != PlayerState.Hurt)
-            {
-
-            }
-
             if (State == PlayerState.Hurt) return;
 
             if (!IsGrounded)
@@ -185,6 +181,21 @@ namespace Eradication.Player
             State = PlayerState.LevelComplete;
             _rb.linearVelocity = Vector2.zero;
             _rb.bodyType = RigidbodyType2D.Kinematic;
+            anim?.Play("Idle");
+        }
+
+        // Called from HUDController after a rewarded ad grants a revive on the game-over
+        // screen. Always teleports back to a known-safe spot (the level's player start)
+        // rather than resuming exactly where the player died - reviving in place would
+        // immediately re-trigger CheckFallDeath() for anyone who died by falling past
+        // fallDeathY, since their corpse keeps falling under gravity while State is Dead.
+        public void Revive(Vector2 position)
+        {
+            _rb.bodyType = RigidbodyType2D.Dynamic;
+            transform.position = position;
+            _rb.linearVelocity = Vector2.zero;
+            _rb.gravityScale = stats != null ? stats.gravityScale : 1f;
+            State = PlayerState.Idle;
             anim?.Play("Idle");
         }
 

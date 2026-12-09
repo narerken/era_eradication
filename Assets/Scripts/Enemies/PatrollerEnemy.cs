@@ -3,124 +3,102 @@ using Eradication.Audio;
 
 namespace Eradication.Enemies
 {
-    public enum PatrollerState { Patrol, Chase, Attack, Return }
+    public enum PatrollerState { Patrol, WindUp, Charge, Cooldown }
 
+    // The Patroller is the dedicated pursuer: it patrols, and the moment it notices
+    // the player it winds up visibly, then dashes at them in a straight line. The
+    // dash is cut short (rather than running the enemy off a ledge) if there's no
+    // ground ahead - see EnemyBase.HasGroundAhead - which is what actually caused
+    // enemies to fall into pits before.
     public class PatrollerEnemy : EnemyBase
     {
         public PatrollerState State { get; private set; } = PatrollerState.Patrol;
 
-        private float _waitTimer;
-        private float _loseInterestTimer;
-        private float _windUpTimer;
-        private float _cooldownTimer;
-        private bool _lunging;
-
-        protected override void Awake()
-        {
-            base.Awake();
-            currentPatrolTarget = patrolB;
-        }
+        private float _timer;
+        private Vector2 _chargeDir;
 
         private void Update()
         {
             switch (State)
             {
                 case PatrollerState.Patrol: TickPatrol(); break;
-                case PatrollerState.Chase: TickChase(); break;
-                case PatrollerState.Attack: TickAttack(); break;
-                case PatrollerState.Return: TickReturn(); break;
+                case PatrollerState.WindUp: TickWindUp(); break;
+                case PatrollerState.Charge: TickCharge(); break;
+                case PatrollerState.Cooldown: TickCooldown(); break;
             }
         }
 
         private void TickPatrol()
         {
-            if (CanSeePlayer()) { State = PatrollerState.Chase; _loseInterestTimer = stats.loseInterestTime; return; }
-
-            float distToTarget = Mathf.Abs(transform.position.x - currentPatrolTarget.x);
-            if (distToTarget < 0.1f)
-            {
-                Stop();
-                _waitTimer += Time.deltaTime;
-                if (_waitTimer >= stats.patrolWaitAtPoint)
-                {
-                    _waitTimer = 0f;
-                    currentPatrolTarget = currentPatrolTarget == patrolA ? patrolB : patrolA;
-                }
-            }
-            else
-            {
-                MoveToward(currentPatrolTarget, stats.moveSpeed);
-            }
-        }
-
-        private void TickChase()
-        {
             if (CanSeePlayer())
             {
-                _loseInterestTimer = stats.loseInterestTime;
-                FacePlayer();
-
-                float dist = Vector2.Distance(transform.position, player.position);
-                if (dist < 1f)
-                {
-                    State = PatrollerState.Attack;
-                    _windUpTimer = stats.windUpTime;
-                    _lunging = false;
-                    Stop();
-                    AudioManager.Instance?.PlayEnemyWindUp();
-                    return;
-                }
-                MoveToward(player.position, stats.moveSpeed * stats.chaseSpeedMultiplier);
-            }
-            else
-            {
-                _loseInterestTimer -= Time.deltaTime;
-                if (_loseInterestTimer <= 0f) State = PatrollerState.Return;
-            }
-        }
-
-        private void TickAttack()
-        {
-            if (!_lunging)
-            {
-
+                State = PatrollerState.WindUp;
+                _timer = stats.windUpTime;
                 Stop();
-                if (sprite != null) sprite.color = Color.Lerp(Color.white, Color.red, Mathf.PingPong(Time.time * 8f, 1f));
-                _windUpTimer -= Time.deltaTime;
-                if (_windUpTimer <= 0f)
-                {
-                    _lunging = true;
-                    _cooldownTimer = stats.attackCooldown;
-                    FacePlayer();
-                }
+                FacePlayer();
+                AudioManager.Instance?.PlayEnemyWindUp();
                 return;
             }
 
-            if (sprite != null) sprite.color = Color.white;
-            MoveToward(player != null ? (Vector2)player.position : transform.position,
-                stats.moveSpeed * stats.chaseSpeedMultiplier * 1.3f);
+            float distToTarget = Mathf.Abs(transform.position.x - currentPatrolTarget.x);
+            if (distToTarget < 0.1f)
+                currentPatrolTarget = currentPatrolTarget == patrolA ? patrolB : patrolA;
+            else
+                MoveToward(currentPatrolTarget, stats.moveSpeed);
+        }
 
-            _cooldownTimer -= Time.deltaTime;
-            if (_cooldownTimer <= 0f)
+        private void TickWindUp()
+        {
+            Stop();
+            if (sprite != null)
             {
-                State = CanSeePlayer() ? PatrollerState.Chase : PatrollerState.Return;
-                _loseInterestTimer = stats.loseInterestTime;
+                transform.position += (Vector3)(Random.insideUnitCircle * 0.03f);
+                sprite.color = Color.Lerp(Color.white, new Color(1f, 0.25f, 0.1f), Mathf.PingPong(Time.time * 12f, 1f));
+            }
+
+            _timer -= Time.deltaTime;
+            if (_timer <= 0f)
+            {
+                _chargeDir = player != null
+                    ? ((Vector2)player.position - (Vector2)transform.position).normalized
+                    : (facingRight ? Vector2.right : Vector2.left);
+                _chargeDir = new Vector2(Mathf.Sign(_chargeDir.x), 0f);
+
+                State = PatrollerState.Charge;
+                _timer = stats.chargeDuration;
+                if (sprite != null) sprite.color = Color.white;
             }
         }
 
-        private void TickReturn()
+        private void TickCharge()
         {
-            if (CanSeePlayer()) { State = PatrollerState.Chase; _loseInterestTimer = stats.loseInterestTime; return; }
-
-            Vector2 nearest = Vector2.Distance(transform.position, patrolA) < Vector2.Distance(transform.position, patrolB) ? patrolA : patrolB;
-            if (Vector2.Distance(transform.position, nearest) < 0.15f)
+            if (!HasGroundAhead(_chargeDir.x))
             {
-                State = PatrollerState.Patrol;
-                currentPatrolTarget = nearest;
+                // Don't run off the edge mid-dash - cut the charge short instead.
+                State = PatrollerState.Cooldown;
+                _timer = stats.attackCooldown;
+                Stop();
+                return;
             }
-            else
+
+            rb.linearVelocity = new Vector2(_chargeDir.x * stats.moveSpeed * stats.chargeSpeedMultiplier, rb.linearVelocity.y);
+            _timer -= Time.deltaTime;
+            if (_timer <= 0f)
             {
-                MoveToward(nearest, stats.moveSpeed);
+                State = PatrollerState.Cooldown;
+                _timer = stats.attackCooldown;
+                Stop();
+            }
+        }
+
+        private void TickCooldown()
+        {
+            if (sprite != null) sprite.color = new Color(1f, 1f, 1f, 0.6f);
+            _timer -= Time.deltaTime;
+            if (_timer <= 0f)
+            {
+                if (sprite != null) sprite.color = Color.white;
+                State = PatrollerState.Patrol;
             }
         }
     }

@@ -30,6 +30,18 @@ namespace Eradication.Player
             CurrentHearts = stats != null ? stats.maxHearts : 3;
         }
 
+        private void OnEnable() => GameEvents.BonusHeartEarned += OnBonusHeartEarned;
+        private void OnDisable() => GameEvents.BonusHeartEarned -= OnBonusHeartEarned;
+
+        // Hooked up to GameManager's score-milestone check: score now buys survivability
+        // mid-run instead of only showing up on the save screen afterward.
+        private void OnBonusHeartEarned()
+        {
+            if (CurrentHearts >= stats.maxHearts) return; // already full: no sfx spam for a no-op
+            Heal(1);
+            AudioManager.Instance?.PlayPickup();
+        }
+
         private void Update()
         {
             if (_invulnTimer > 0f)
@@ -86,6 +98,20 @@ namespace Eradication.Player
             CurrentHearts = Mathf.Min(stats.maxHearts, CurrentHearts + amount);
             OnHeartsChanged?.Invoke(CurrentHearts, stats.maxHearts);
             GameEvents.RaiseHeartsChanged(CurrentHearts, stats.maxHearts);
+        }
+
+        // Called from HUDController after a rewarded ad grants a revive on the game-over
+        // screen. Restores hearts and a grace window of invulnerability (double the usual
+        // hurt-invulnerability, since the player is about to be dropped back into the level
+        // and shouldn't be able to die again before they've got their bearings).
+        public void Revive(int hearts)
+        {
+            CurrentHearts = Mathf.Clamp(hearts, 1, stats.maxHearts);
+            OnHeartsChanged?.Invoke(CurrentHearts, stats.maxHearts);
+            GameEvents.RaiseHeartsChanged(CurrentHearts, stats.maxHearts);
+
+            IsInvulnerable = true;
+            _invulnTimer = stats.hurtInvulnerability * 2f;
         }
     }
 }

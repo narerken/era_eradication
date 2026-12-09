@@ -20,6 +20,9 @@ MonoBehaviour:
   maxHearts: 3
   hurtInvulnerability: 0.8
   knockbackForce: 6
+  fireDamage: 12
+  fireCooldown: 0.3
+  fireProjectileSpeed: 13
   gravityScale: 3.2
   fallGravityMultiplier: 1.4
   fallDeathY: -10

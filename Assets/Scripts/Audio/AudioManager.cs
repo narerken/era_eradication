@@ -123,6 +123,7 @@ namespace Eradication.Audio
         public void PlayHit() => PlaySfx(ProceduralAudio.Hit());
         public void PlayPickup() => PlaySfx(ProceduralAudio.Pickup());
         public void PlayEnemyWindUp() => PlaySfx(ProceduralAudio.EnemyWindUp());
+        public void PlayShoot() => PlaySfx(ProceduralAudio.Shoot(), 0.7f);
         public void PlayDeath() => PlaySfx(ProceduralAudio.Death());
         public void PlayUIClick() => PlaySfx(ProceduralAudio.UIClick(), 0.8f);
         public void PlayWin() => PlaySfx(ProceduralAudio.Win());

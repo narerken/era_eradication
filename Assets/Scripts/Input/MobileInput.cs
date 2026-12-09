@@ -11,12 +11,16 @@ namespace Eradication.Input
         public static float Horizontal;
         public static bool JumpHeld;
         public static bool JumpPressedThisFrame;
+        public static bool FirePressedThisFrame;
 
         private static bool _touchJumpHeld;
         private static bool _kbJumpHeld;
 
         private static float _touchHorizontal;
         private static float _kbHorizontal;
+
+        private static bool _touchFirePressedLatch;
+        private static bool _kbFireWasPressed;
 
         public static void SetMove(float x)
         {
@@ -46,8 +50,27 @@ namespace Eradication.Input
             JumpPressedThisFrame = false;
         }
 
+        // Fire is a one-shot "pressed" action (not a held state) - the on-screen button
+        // and the keyboard both just latch a pulse that is consumed the same way Jump's
+        // buffered press is, so PlayerAttack only needs to poll FirePressedThisFrame.
+        public static void PulseFire()
+        {
+            _touchFirePressedLatch = true;
+        }
+
+        public static void ConsumeFirePressed()
+        {
+            FirePressedThisFrame = false;
+        }
+
         public static void EndFrame()
         {
+            if (_touchFirePressedLatch)
+            {
+                FirePressedThisFrame = true;
+                _touchFirePressedLatch = false;
+            }
+
 #if ENABLE_INPUT_SYSTEM
 
             var kb = Keyboard.current;
@@ -62,6 +85,10 @@ namespace Eradication.Input
 
                 _kbJumpHeld = kb.spaceKey.isPressed || kb.upArrowKey.isPressed || kb.wKey.isPressed;
                 RecomputeJumpHeld();
+
+                bool kbFirePressed = kb.jKey.isPressed || kb.leftCtrlKey.isPressed || kb.xKey.isPressed;
+                if (kbFirePressed && !_kbFireWasPressed) FirePressedThisFrame = true;
+                _kbFireWasPressed = kbFirePressed;
             }
 #endif
         }

@@ -47,6 +47,7 @@ GameObject:
   - component: {fileID: 6526359966992644223}
   - component: {fileID: 6000763546025334124}
   - component: {fileID: 1994859281204787975}
+  - component: {fileID: 172779270095876900}
   m_Layer: 9
   m_Name: Player
   m_TagString: Player
@@ -331,3 +332,18 @@ MonoBehaviour:
     frameRate: 12
     loop: 0
   autoPlayClip: 
+--- !u!114 &172779270095876900
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5655099468048145936}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f201172bb3eb479b80398af73cfcf138, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Eradication.Player.PlayerAttack
+  stats: {fileID: 11400000, guid: b389bd96082ee3b40a9be857783ec0ce, type: 2}
+  projectilePrefab: {fileID: 109431967102753743, guid: 505aef557e6946a3b5b73a959d453178, type: 3}
+  muzzleOffset: {x: 0.55, y: 0.05}

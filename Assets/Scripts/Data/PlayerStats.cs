@@ -22,6 +22,14 @@ namespace Eradication.Data
         [Tooltip("Knockback impulse applied away from the hit source.")]
         public float knockbackForce = 6f;
 
+        [Header("Attack")]
+        [Tooltip("Damage dealt to an enemy hit by the player's shot.")]
+        public int fireDamage = 1;
+        [Tooltip("Minimum seconds between shots.")]
+        public float fireCooldown = 0.35f;
+        [Tooltip("Speed of the player's projectile.")]
+        public float fireProjectileSpeed = 11f;
+
         [Header("Feel")]
         public float gravityScale = 3.2f;
         public float fallGravityMultiplier = 1.4f;

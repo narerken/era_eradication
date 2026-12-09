@@ -84,6 +84,22 @@ namespace Eradication.Save
             }
         }
 
+        public void SubmitTotalScore(int score)
+        {
+            if (score > Data.bestTotalScore)
+            {
+                Data.bestTotalScore = score;
+                Save();
+            }
+        }
+
+        public void MarkIntroSeen()
+        {
+            if (Data.introSeen) return;
+            Data.introSeen = true;
+            Save();
+        }
+
         public void SetVolumes(float music, float sfx)
         {
             Data.musicVolume = music;
